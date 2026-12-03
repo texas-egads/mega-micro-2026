@@ -4,8 +4,7 @@ using UnityEngine;
 
 public struct MinigameStatus
 {
-    public int currentHealth;
-    public int healthDelta;
+   
     public WinLose previousMinigameResult;
     public MinigameDefinition previousMinigame;
     public MinigameDefinition nextMinigame;

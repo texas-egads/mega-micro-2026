@@ -8,7 +8,7 @@ using static IMinigamesManager;
 
 public class MinigamesManager : MonoBehaviour, IMinigamesManager
 {
-    public const int STARTING_LIVES = 3;
+    
 
     [SerializeField] private List<MinigameDefinition> allMinigames;
     [SerializeField] private int numRoundsInNormalMode;
@@ -45,11 +45,7 @@ public class MinigamesManager : MonoBehaviour, IMinigamesManager
         MinigameDefinition miniboss = null;
         List<MinigameDefinition> normalMinigames = new List<MinigameDefinition>();
         foreach (MinigameDefinition def in allMinigames) {
-            if (def.minigameType == MinigameType.Boss)
-                boss = def;
-            else if (def.minigameType == MinigameType.Miniboss)
-                miniboss = def;
-            else
+           
                 normalMinigames.Add(def);
         }
 
@@ -93,7 +89,7 @@ public class MinigamesManager : MonoBehaviour, IMinigamesManager
             PopulateMinigameList(numRoundsInNormalMode);
         }
 
-        status.currentHealth = STARTING_LIVES;
+        
         status.nextRoundNumber = 0;
         status.totalRounds = minigames.Count;
 
@@ -178,30 +174,26 @@ public class MinigamesManager : MonoBehaviour, IMinigamesManager
         status.previousMinigameResult = isCurrentMinigameWon ? WinLose.WIN : WinLose.LOSE;
 
         if (isCurrentMinigameWon) {
-            status.healthDelta = 0;
+            
             status.nextRoundNumber = status.nextRoundNumber + 1;
 
-            if (status.previousMinigame.minigameType != MinigameType.Normal)
-                status.healthDelta = 1;
+            
+                
         }
         else {
-            status.healthDelta = -1;
+           
 
-            // only increase the round number if the minigame was a normal one
-            if (status.previousMinigame.minigameType == MinigameType.Normal) {
+           
                 status.nextRoundNumber = status.nextRoundNumber + 1;
-            }
+            
         }
 
-        status.currentHealth += status.healthDelta;
+       
         if (status.nextRoundNumber >= minigames.Count) {
             status.gameResult = WinLose.WIN;
             status.nextMinigame = null;
         }
-        else if (status.currentHealth <= 0) {
-            status.gameResult = WinLose.LOSE;
-            status.nextMinigame = null;
-        }
+        
         else {
             // game still running, proceed with next round
             status.nextMinigame = GetCurrentMinigameDefinition();

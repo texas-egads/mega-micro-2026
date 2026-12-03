@@ -13,8 +13,7 @@ MonoBehaviour:
   m_Name: Minigame
   m_EditorClassIdentifier: 
   sceneName: 0-Scene
-  minigameType: 0
-  gameTime: 5143
+  gameTime: 0
   instruction: Press
   title: Example Minigame
   creditsText: 'Example Example - Design
