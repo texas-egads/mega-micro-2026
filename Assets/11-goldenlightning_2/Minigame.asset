@@ -1,0 +1,61 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 10b6289b71b71e942a2499ed4eb71c02, type: 3}
+  m_Name: Minigame
+  m_EditorClassIdentifier: 
+  sceneName: 11-goldenlightning_2
+  gameTime: 15000
+  instruction: Find Sugar and Dye
+  title: HUSS HUSS HUSS Frosting!
+  creditsText: 'Art - Shresta Malvya
+
+
+    Designing - Shresta Malviya
+
+
+    Development
+    - Shresta Malviya
+
+
+    Programming - Shresta Malviya
+
+
+    Background Music
+    -  Nebula by UNIVXRSE_Music_ -- https://freesound.org/s/803856/ -- License: Creative
+    Commons 0
+
+
+    Correct SFX - correct.wav by StavSounds -- https://freesound.org/s/546084/
+    -- License: Creative Commons 0
+
+
+    Wrong SFX - BadHorrorMovieSound.ogg by lennyboy
+    -- https://freesound.org/s/275185/ -- License: Creative Commons 0
+
+
+    Lost
+    SFX - Game Over 2.mp3 by Baltiyar13 -- https://freesound.org/s/515207/ -- License:
+    Creative Commons 0
+
+
+    Boiling Water SFX - Boiling water on an induction stove
+    by Sashmaster9000 -- https://freesound.org/s/823257/ -- License: Creative Commons
+    0
+
+
+    Winner SFX - Victory Fanfare by Qvantor -- https://freesound.org/s/878608/
+    -- License: Creative Commons 0
+
+
+'
+  minigameScreenshot: {fileID: 8864739196564884871, guid: 5315d1d556a4a144ba2da5b3a59a5214,
+    type: 3}
