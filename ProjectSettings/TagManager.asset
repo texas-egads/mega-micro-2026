@@ -2,13 +2,16 @@
 %TAG !u! tag:unity3d.com,2011:
 --- !u!78 &1
 TagManager:
-  serializedVersion: 2
+  serializedVersion: 3
   tags:
   - Object 1
   - Object 2
   - Object 3
   - Object 4
   - Ground
+  - Plate
+  - Topping
+  - MissZone
   layers:
   - Default
   - TransparentFX
@@ -43,6 +46,9 @@ TagManager:
   - 
   - 
   m_SortingLayers:
+  - name: Background
+    uniqueID: 218205727
+    locked: 0
   - name: Default
     uniqueID: 0
     locked: 0
@@ -61,3 +67,5 @@ TagManager:
   - name: Layer 5
     uniqueID: 387849965
     locked: 0
+  m_RenderingLayers:
+  - Default
