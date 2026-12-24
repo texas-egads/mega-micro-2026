@@ -1,0 +1,11 @@
+{
+    "timeSignature": [2, 4],
+    "events": [
+        { "beat": 0, "type": "cue" },
+        { "beat": 1, "type": "input" },
+        { "beat": 2, "type": "cue" },
+        { "beat": 3, "type": "input" },
+        { "beat": 4, "type": "cue" },
+        { "beat": 5, "type": "input" }
+    ]
+}
