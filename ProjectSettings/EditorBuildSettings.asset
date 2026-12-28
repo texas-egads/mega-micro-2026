@@ -9,21 +9,19 @@ EditorBuildSettings:
     path: Assets/Base Files (Dont Touch)/Scenes/TitleScreen.unity
     guid: 771da822a5d0e74419e56a15f7d6a649
   - enabled: 1
+    path: Assets/Base Files (Dont Touch)/Scenes/TestCredits.unity
+    guid: 3a49abe4b551f1d40aaee840fd7c96f0
+  - enabled: 1
     path: Assets/Base Files (Dont Touch)/Scenes/TestMain.unity
     guid: 2342ddf270ef626419221f26f8798725
   - enabled: 1
     path: Assets/Base Files (Dont Touch)/Scenes/Main.unity
-    guid: 2cda990e2423bbf4892e6590ba056729
+    guid: d46a67027a235874aa13a07c6d7775ff
   - enabled: 1
     path: Assets/Base Files (Dont Touch)/Scenes/End.unity
     guid: 9afc0269d88532c4e882e8aef915747d
-  - enabled: 0
-    path: 
-    guid: 00000000000000000000000000000000
-  - enabled: 0
-    path: 
-    guid: 00000000000000000000000000000000
   - enabled: 1
     path: Assets/0-MyTeam (Example - Dont Touch)/0-Scene.unity
     guid: d9ff06deefccc284d841371feb3b8c3c
   m_configObjects: {}
+  m_UseUCBPForAssetBundles: 0
