@@ -8,7 +8,7 @@ using static IMinigamesManager;
 
 public class MinigamesManager : MonoBehaviour, IMinigamesManager
 {
-    
+    public int nextMinigameBypass;
 
     [SerializeField] private List<MinigameDefinition> allMinigames;
     [SerializeField] private int numRoundsInNormalMode;
@@ -54,7 +54,7 @@ public class MinigamesManager : MonoBehaviour, IMinigamesManager
         }
 
         // bag randomize the normal minigames
-        normalMinigames.Shuffle();
+        //normalMinigames.Shuffle();
 
         // check that we have enough normal minigames to cover the number of rounds
         if (normalMinigames.Count < numberOfRounds) {
@@ -75,7 +75,7 @@ public class MinigamesManager : MonoBehaviour, IMinigamesManager
             }
             else {
                 AddMinigameToList(normalMinigames.Last());
-                normalMinigames.RemoveAt(normalMinigames.Count - 1);
+               normalMinigames.RemoveAt(normalMinigames.Count - 1);
             }
         }
     }
@@ -104,7 +104,7 @@ public class MinigamesManager : MonoBehaviour, IMinigamesManager
         if (status.nextRoundNumber < 0 || status.nextRoundNumber >= minigames.Count)
             return null;
         
-        return minigames[status.nextRoundNumber];
+        return minigames[nextMinigameBypass];
     }
     
     public void DeclareCurrentMinigameWon() {

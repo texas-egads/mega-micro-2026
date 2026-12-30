@@ -22,7 +22,7 @@ public class MainMenuManager : MonoBehaviour
 
     public void StartGame()
     {
-        SceneManager.LoadScene("Main");
+        StartCoroutine(FadeScenes("Main"));
     }
 
     public void OpenCredits()

@@ -1507,7 +1507,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 59f0152cfe2c7fc409e2fb484958267f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainMenuManager
-  fader: {fileID: 0}
+  fader: {fileID: 152756149}
 --- !u!1 &1960659823
 GameObject:
   m_ObjectHideFlags: 0

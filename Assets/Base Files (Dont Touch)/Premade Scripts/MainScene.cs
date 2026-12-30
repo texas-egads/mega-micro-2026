@@ -19,7 +19,7 @@ public class MainScene : MonoBehaviour
     [SerializeField] private Color winBG;
 
     private bool oldSpacePressed;
-    private Action spacePressedAction;
+    public Action spacePressedAction;
 
     private String baseStatusText;
 
@@ -44,7 +44,8 @@ public class MainScene : MonoBehaviour
 
     private void Update() {
         // call the space pressed action whenever space is pressed
-        bool spacePressed = Input.GetAxis("Space") > 0;
+        // bool spacePressed = Input.GetAxis("Space") > 0;
+        bool spacePressed = false;
         if (spacePressed && !oldSpacePressed) {
             spacePressedAction?.Invoke();
             spacePressedAction = null;
