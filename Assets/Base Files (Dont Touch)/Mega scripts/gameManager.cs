@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -18,12 +19,14 @@ public class gameManager : MonoBehaviour
     [SerializeField] private BoxCollider2D plateTransitionCollider;
     [SerializeField] private Camera cameraOb;
     [SerializeField] private Animator cameraAnim;
+    [SerializeField] private CustomerManager customerManager;
     private float dayProgress = 0;
     private int currentDay = 1;
     private int customersServed = 0;
 
     void Start()
     {
+        if (customerManager == null) Debug.LogError("no CustomerManager given", this);
         dayTextAnim = dayText.GetComponent<Animator>();
 
         StartCoroutine(NextDay(currentDay));
@@ -39,6 +42,7 @@ public class gameManager : MonoBehaviour
         if (plateTransitionCollider.OverlapPoint(cameraOb.ScreenToWorldPoint(Input.mousePosition)) && Input.GetKeyUp(KeyCode.Mouse0))
         {
             cameraAnim.Play("camera-up");
+            customerManager.DEBUGsubmitPlate();
         }
     }
     IEnumerator NextDay(int newDay)
@@ -48,8 +52,12 @@ public class gameManager : MonoBehaviour
             fader.Play("black-fade-in");
             yield return new WaitForSeconds(1);
         }
+        // Reset Game Scene
+        customerManager.Clear();
+
         dayText.text = "Day " + newDay;
         dayTextAnim.Play("day-fade-in");
+
         yield return new WaitForSeconds(2f);
 
 
@@ -61,6 +69,7 @@ public class gameManager : MonoBehaviour
         yield return new WaitForSeconds(1);
         fader.Play("black-fade-out");
         yield return new WaitForSeconds(1);
+        customerManager.Initialize();
         StartCoroutine(PassTime());
     }
     IEnumerator PassTime()

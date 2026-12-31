@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -7,9 +8,8 @@ public class CustomerManager : MonoBehaviour
     [SerializeField] private Transform exitPosition;
     [SerializeField] private GenerateCustomer customerGenerator;
     private Queue<Customer> _customers = null;
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private bool _submissionInProgress = false;
+    public void Initialize()
     {
         if (customerGenerator == null)
         {
@@ -34,15 +34,28 @@ public class CustomerManager : MonoBehaviour
         }
     }
 
-    // Update is called once per frame
-    void Update()
+    public void Clear()
     {
+        while (_customers.Count > 0)
+        {
+            Customer customer = _customers.Dequeue();
+            Destroy(customer.gameObject);
+        }
+        // Check if any other clearing steps here.
     }
 
     public void submitPlate(List<Food> plate)
     {   
+        if (_submissionInProgress || _customers == null || _customers.Count == 0)
+            return;
+        _submissionInProgress = true;
+        StartCoroutine(SubmitPlateRoutine(plate));
+    }
+
+    private IEnumerator SubmitPlateRoutine(List<Food> plate)
+    {
         Customer orderer = _customers.Peek();
-        orderer.handleSubmit(plate);
+        yield return orderer.handleSubmit(plate);
 
         // Make head leave
         _customers.Dequeue();
@@ -64,6 +77,8 @@ public class CustomerManager : MonoBehaviour
 
             slot++;
         }
+
+        _submissionInProgress = false;
     }
 
     // TODO: Make this tied to day difficulty or some total request count per day instead of just a random amount
