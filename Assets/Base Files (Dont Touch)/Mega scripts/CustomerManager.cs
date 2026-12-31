@@ -8,6 +8,7 @@ public class CustomerManager : MonoBehaviour
     [SerializeField] private Transform exitPosition;
     [SerializeField] private GenerateCustomer customerGenerator;
     private Queue<Customer> _customers = null;
+    private readonly List<Customer> _leavingCustomers = new List<Customer>();
     private bool _submissionInProgress = false;
     public void Initialize()
     {
@@ -36,12 +37,26 @@ public class CustomerManager : MonoBehaviour
 
     public void Clear()
     {
-        while (_customers.Count > 0)
+        StopAllCoroutines();
+        _submissionInProgress = false;
+
+        if (_customers != null)
         {
-            Customer customer = _customers.Dequeue();
-            Destroy(customer.gameObject);
+            while (_customers.Count > 0)
+            {
+                Customer customer = _customers.Dequeue();
+                if (customer != null)
+                    Destroy(customer.gameObject);
+            }
         }
-        // Check if any other clearing steps here.
+
+        foreach (Customer customer in _leavingCustomers)
+        {
+            if (customer != null)
+                Destroy(customer.gameObject);
+        }
+
+        _leavingCustomers.Clear();
     }
 
     public void submitPlate(List<Food> plate)
@@ -59,6 +74,8 @@ public class CustomerManager : MonoBehaviour
 
         // Make head leave
         _customers.Dequeue();
+        _leavingCustomers.RemoveAll(customer => customer == null);
+        _leavingCustomers.Add(orderer);
 
         // Append new customer TODO: Handle 15 second arrival timer in coroutine
         int foodRequested = calculateFoodRequested();
