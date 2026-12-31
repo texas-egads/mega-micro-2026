@@ -18,7 +18,8 @@ public class gameManager : MonoBehaviour
     [SerializeField] private BoxCollider2D plateTransitionCollider;
     [SerializeField] private Camera cameraOb;
     [SerializeField] private Animator cameraAnim;
-    private float dayProgress = 0;
+    [SerializeField] private MinigamesManager minigamesManager;
+   private float dayProgress = 0;
     private int currentDay = 1;
     private int customersServed = 0;
 
@@ -48,6 +49,7 @@ public class gameManager : MonoBehaviour
             fader.Play("black-fade-in");
             yield return new WaitForSeconds(1);
         }
+        cameraAnim.Play("camera-up");
         dayText.text = "Day " + newDay;
         dayTextAnim.Play("day-fade-in");
         yield return new WaitForSeconds(2f);
@@ -71,7 +73,11 @@ public class gameManager : MonoBehaviour
         while (dayProgressBarImage.fillAmount < 1)
         {
             dayProgressBarImage.fillAmount = dayProgress / daylength;
-            dayProgress += Time.deltaTime;
+            if (!minigamesManager.isMinigamePlaying)
+            {
+                dayProgress += Time.deltaTime;
+            }
+            
             yield return null;
         }
         currentDay += 1;

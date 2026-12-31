@@ -23,7 +23,7 @@ public class MinigamesManager : MonoBehaviour, IMinigamesManager
     private MinigameStatus status;
     private List<MinigameDefinition> minigames;
 
-    private bool isMinigamePlaying;
+    public bool isMinigamePlaying;
     private bool isCurrentMinigameWon;
 
     // stores a preloaded scene for an upcoming round.
@@ -141,7 +141,7 @@ public class MinigamesManager : MonoBehaviour, IMinigamesManager
     // used by the timer to end a minigame regardless of whether the minigame has been ended by itself
     public void ForceEndCurrentMinigame() {
         if (!isMinigamePlaying) {
-            Debug.LogError("Attempt to call ForceEndCurrentMinigame when a minigame is not being played!");
+            //Debug.LogError("Attempt to call ForceEndCurrentMinigame when a minigame is not being played!");
             return;
         }
 
@@ -195,9 +195,7 @@ public class MinigamesManager : MonoBehaviour, IMinigamesManager
         }
         
         else {
-            // game still running, proceed with next round
-            status.nextMinigame = GetCurrentMinigameDefinition();
-            Managers.__instance.scenesManager.LoadMinigameScene(status.nextMinigame);
+            
         }
     }
 
