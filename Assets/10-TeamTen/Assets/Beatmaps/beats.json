@@ -1,0 +1,20 @@
+{
+    "timeSignature": [2, 4],
+    "events": [
+        { "beat": 0, "type": "cue" },
+        { "beat": 1, "type": "input" },
+        { "beat": 2, "type": "none" },
+        { "beat": 3, "type": "none" },
+        { "beat": 4, "type": "cue" },
+        { "beat": 5, "type": "input" },
+        { "beat": 6, "type": "cue" },
+        { "beat": 7, "type": "input" },
+        { "beat": 8, "type": "cue" },
+        { "beat": 9, "type": "input" },
+        { "beat": 10, "type": "none" },
+        { "beat": 11, "type": "cue" },
+        { "beat": 12, "type": "input" },
+        { "beat": 13, "type": "cue" },
+        { "beat": 14, "type": "input" }
+    ]
+}
