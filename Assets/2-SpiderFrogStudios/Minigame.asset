@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   sceneName: 2-CaptureTheCheese
   gameTime: 15000
-  instruction: Capture The Cheese
+  instruction: Capture The Cheese!
   title: Capture The Cheese
   creditsText: 'Erik - Design
 

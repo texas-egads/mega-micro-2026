@@ -5,12 +5,14 @@ using UnityEngine.SceneManagement;
 
 public class appliance : MonoBehaviour
 {
+    [SerializeField] private Animator fader;
     private BoxCollider2D myBC;
     public MainScene mainScene;
     public MinigamesManager minigamesManager;
     public ScenesManager scenesManager;
     [SerializeField] private Camera cameraOb;
     [SerializeField] private int[] bypassNumber;
+    private int index = 0;
      // Start is called once before the first execution of Update after the MonoBehaviour is created
      void Start()
     {
@@ -25,7 +27,12 @@ public class appliance : MonoBehaviour
         {
             Debug.Log("Clicked");
 
-            minigamesManager.nextMinigameBypass = bypassNumber[Random.Range(0, bypassNumber.Length)];
+            minigamesManager.nextMinigameBypass = bypassNumber[index];
+            index++;
+            if( index == bypassNumber.Length)
+            {
+                index = 0;
+            }
             minigamesManager.StartMinigames();
            
             StartCoroutine(StartMiniGame());
@@ -34,11 +41,14 @@ public class appliance : MonoBehaviour
     }
     IEnumerator StartMiniGame()
     {
+        fader.Play("black-fade-in");
         yield return new WaitForSeconds(1f);
-       
-        
-            mainScene.spacePressedAction?.Invoke();
+
+      
+        mainScene.spacePressedAction?.Invoke();
             mainScene.spacePressedAction = null;
-        
+       
+       
+
     }
 }
