@@ -8,6 +8,7 @@ using static IMinigamesManager;
 
 public class MinigamesManager : MonoBehaviour, IMinigamesManager
 {
+    [SerializeField] private Animator fader;
     public int nextMinigameBypass;
 
     [SerializeField] private List<MinigameDefinition> allMinigames;
@@ -23,7 +24,7 @@ public class MinigamesManager : MonoBehaviour, IMinigamesManager
     private MinigameStatus status;
     private List<MinigameDefinition> minigames;
 
-    private bool isMinigamePlaying;
+    public bool isMinigamePlaying;
     private bool isCurrentMinigameWon;
 
     // stores a preloaded scene for an upcoming round.
@@ -32,21 +33,21 @@ public class MinigamesManager : MonoBehaviour, IMinigamesManager
     private Coroutine minigameEndCoroutine;
 
     public void Initialize() {
-        minigames = new List<MinigameDefinition>();
+        minigames = allMinigames;
         isMinigamePlaying = false;
         isCurrentMinigameWon = false;
     }
 
     public void PopulateMinigameList(int numberOfRounds) {
-        minigames.Clear();
+        
 
-        // right now we assume that there's only one miniboss and boss. you'll want to change this if that's not true
-        MinigameDefinition boss = null;
-        MinigameDefinition miniboss = null;
+       
+        
         List<MinigameDefinition> normalMinigames = new List<MinigameDefinition>();
         foreach (MinigameDefinition def in allMinigames) {
            
-                normalMinigames.Add(def);
+                
+            
         }
 
         if (normalMinigames.Count == 0) {
@@ -62,22 +63,22 @@ public class MinigamesManager : MonoBehaviour, IMinigamesManager
         
             int numNormalMinigames = normalMinigames.Count;
             for (int i = numNormalMinigames; i < numberOfRounds; i++) {
-                normalMinigames.Add(normalMinigames[i % numNormalMinigames]);
+              //  normalMinigames.Add(normalMinigames[i % numNormalMinigames]);
             }
         }
 
-        for (int i = 0; i < numberOfRounds; i++) {
-            if (i == (numberOfRounds - 1) / 2 && miniboss != null) {
-                AddMinigameToList(miniboss);
-            }
-            else if (i == numberOfRounds - 1 && boss != null) {
-                AddMinigameToList(boss);
-            }
-            else {
-                AddMinigameToList(normalMinigames.Last());
-               normalMinigames.RemoveAt(normalMinigames.Count - 1);
-            }
-        }
+       // for (int i = 0; i < numberOfRounds; i++) {
+          //  if (i == (numberOfRounds - 1) / 2 && miniboss != null) {
+              //  AddMinigameToList(miniboss);
+         //   }
+        //    else if (i == numberOfRounds - 1 && boss != null) {
+            //    AddMinigameToList(boss);
+         //   }
+        //    else {
+           //     AddMinigameToList(normalMinigames.Last());
+              // normalMinigames.RemoveAt(normalMinigames.Count - 1);
+        //    }
+        //}
     }
 
     public void AddMinigameToList(MinigameDefinition def) {
@@ -141,7 +142,7 @@ public class MinigamesManager : MonoBehaviour, IMinigamesManager
     // used by the timer to end a minigame regardless of whether the minigame has been ended by itself
     public void ForceEndCurrentMinigame() {
         if (!isMinigamePlaying) {
-            Debug.LogError("Attempt to call ForceEndCurrentMinigame when a minigame is not being played!");
+            //Debug.LogError("Attempt to call ForceEndCurrentMinigame when a minigame is not being played!");
             return;
         }
 
@@ -167,6 +168,7 @@ public class MinigamesManager : MonoBehaviour, IMinigamesManager
         RunIntermission(status);
 
         minigameEndCoroutine = null;
+        fader.Play("black-fade-out");
     }
 
     private void UpdateMinigameStatus() {
@@ -195,9 +197,7 @@ public class MinigamesManager : MonoBehaviour, IMinigamesManager
         }
         
         else {
-            // game still running, proceed with next round
-            status.nextMinigame = GetCurrentMinigameDefinition();
-            Managers.__instance.scenesManager.LoadMinigameScene(status.nextMinigame);
+            
         }
     }
 

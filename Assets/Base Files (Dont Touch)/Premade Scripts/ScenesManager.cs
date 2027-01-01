@@ -11,9 +11,9 @@ public class ScenesManager : MonoBehaviour
 {
     [SerializeField] private string mainSceneName;
 
-    private AsyncOperation currentMinigameLoad;
+    public AsyncOperation currentMinigameLoad;
     private Action minigameLoadedCallback;
-    bool canActivateMinigame = false;
+    public bool canActivateMinigame = false;
     
     public void Initialize() {
         Scene startingScene = SceneManager.GetActiveScene();
@@ -88,6 +88,7 @@ public class ScenesManager : MonoBehaviour
             yield return null;
         
         currentMinigameLoad.allowSceneActivation = true;
+     
         /*
         while (!currentMinigameLoad.isDone)
             yield return null;

@@ -32,7 +32,7 @@ public class MainScene : MonoBehaviour
         Managers.__instance.minigamesManager.OnEndMinigame += OnEndMinigame;
         Managers.__instance.minigamesManager.OnBeginIntermission += OnBeginIntermission;
 
-        Managers.__instance.minigamesManager.StartMinigames();
+        //Managers.__instance.minigamesManager.StartMinigames();
     }
 
     private void OnDestroy() {
