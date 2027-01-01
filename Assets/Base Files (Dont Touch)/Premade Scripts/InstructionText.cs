@@ -19,7 +19,9 @@ public class InstructionText : MonoBehaviour
 
     public void ShowImpactText(string instruction)
     {
-        text.text = instruction + "!";
+        
+            text.text = instruction;
+        
         text.enabled = true;
         textRect.localScale = Vector3.one * 2;
 

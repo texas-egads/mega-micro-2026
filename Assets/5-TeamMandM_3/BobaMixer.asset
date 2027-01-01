@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MinigameDefinition
   sceneName: 5-BobaMixer
   gameTime: 15000
-  instruction: Mix
+  instruction: Mix!
   title: Boba Mixer
   creditsText: 'Abraham Hernandez (Legothekid)
 
