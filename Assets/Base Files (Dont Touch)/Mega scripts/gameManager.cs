@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -25,6 +26,7 @@ public class gameManager : MonoBehaviour
 
     void Start()
     {
+        if (customerManager == null) Debug.LogError("no CustomerManager given", this);
         dayTextAnim = dayText.GetComponent<Animator>();
 
         StartCoroutine(NextDay(currentDay));
@@ -40,6 +42,7 @@ public class gameManager : MonoBehaviour
         if (plateTransitionCollider.OverlapPoint(cameraOb.ScreenToWorldPoint(Input.mousePosition)) && Input.GetKeyUp(KeyCode.Mouse0))
         {
             cameraAnim.Play("camera-up");
+            customerManager.DEBUGsubmitPlate();
         }
     }
     IEnumerator NextDay(int newDay)
@@ -52,6 +55,7 @@ public class gameManager : MonoBehaviour
         cameraAnim.Play("camera-up");
         dayText.text = "Day " + newDay;
         dayTextAnim.Play("day-fade-in");
+
         yield return new WaitForSeconds(2f);
 
 
@@ -63,6 +67,7 @@ public class gameManager : MonoBehaviour
         yield return new WaitForSeconds(1);
         fader.Play("black-fade-out");
         yield return new WaitForSeconds(1);
+        customerManager.Initialize();
         StartCoroutine(PassTime());
     }
     IEnumerator PassTime()
