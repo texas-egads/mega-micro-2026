@@ -20,6 +20,8 @@ public class gameManager : MonoBehaviour
     [SerializeField] private Camera cameraOb;
     [SerializeField] private Animator cameraAnim;
     [SerializeField] private MinigamesManager minigamesManager;
+    [SerializeField]
+    private CustomerManager customerManager;
    private float dayProgress = 0;
     private int currentDay = 1;
     private int customersServed = 0;
